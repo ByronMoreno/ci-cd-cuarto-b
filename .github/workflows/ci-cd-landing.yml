@@ -51,4 +51,17 @@ jobs:
         port: ${{secrets.VPS_SSH_PORT}}
         source: "Dockerfile,stack.yml"
         target: "/home/${{secrets.VPS_USER}}/desplegar"
+
+    - name: Desplegando servicios
+      uses: appleboy/ssh-action@v1
+      with:
+        host: ${{secrets.VPS_HOST}}
+        username: ${{secrets.VPS_USER}}
+        password: ${{secrets.PASSWOR_USER}}
+        port: ${{secrets.VPS_SSH_PORT}}
+        script: |
+          echo "Desplegando servicios"
+          cd ~/desplegar/
+          docker pull ghcr.io/byronmoreno/ci-cd-cuarto-b:1.0.0
+          docker stack deploy -c stack.yml cuartob
         
